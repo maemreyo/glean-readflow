@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Lightbulb, Loader2, Download, Sparkles } from "lucide-react";
+import { Lightbulb, Loader2, Download, Sparkles, Globe } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -15,6 +15,8 @@ interface EditorPanelProps {
   onChange: (data: TopicData) => void;
   onExport: () => void;
   isExporting?: boolean;
+  onPublish?: (data: TopicData) => void;
+  isPublishing?: boolean;
   aiConfig: AIConfig | null;
   onAiConfigChange: (config: AIConfig) => void;
   onAnalyze: (rawText: string) => Promise<{ success: boolean }>;
@@ -43,6 +45,8 @@ export function EditorPanel({
   onChange,
   onExport,
   isExporting = false,
+  onPublish,
+  isPublishing = false,
   aiConfig,
   onAiConfigChange,
   onAnalyze,
@@ -276,7 +280,7 @@ export function EditorPanel({
         </div>
 
         {/* Export Section */}
-        <div className="border-t pt-6">
+        <div className="border-t pt-6 space-y-3">
           <Button
             onClick={onExport}
             disabled={isExporting}
@@ -298,6 +302,32 @@ export function EditorPanel({
           <p className="text-xs text-muted-foreground text-center mt-2">
             Generate and download your content card as an image
           </p>
+
+          {onPublish && (
+            <>
+              <Button
+                onClick={() => onPublish(data)}
+                disabled={isPublishing}
+                className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-medium"
+                size="lg"
+              >
+                {isPublishing ? (
+                  <>
+                    <Loader2 className="animate-spin mr-2 w-4 h-4" />
+                    Publishing...
+                  </>
+                ) : (
+                  <>
+                    <Globe className="mr-2 w-4 h-4" />
+                    🌍 Publish to Web
+                  </>
+                )}
+              </Button>
+              <p className="text-xs text-muted-foreground text-center mt-2">
+                Save your content to the cloud and get a shareable public URL
+              </p>
+            </>
+          )}
         </div>
 
         {/* Auto-save hint */}
