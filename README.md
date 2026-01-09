@@ -1,6 +1,6 @@
-# Glean - English Learning App
+# Readflow
 
-An innovative English learning application that helps learners improve their reading skills through an interactive teleprompter, engaging story feed, and social features.
+Reading experiences made beautiful.
 
 ## Features
 
@@ -14,25 +14,32 @@ An innovative English learning application that helps learners improve their rea
 - **24-hour Expiry**: Stories automatically expire after 24 hours for fresh content
 - **Interactive**: Like and view stories from other learners
 
-### 🎨 Studio
+### 🎨 Studio & Design System
 - **Create Reading Sessions**: Build custom reading sessions with your own content
 - **Rich Configuration**: Set title, content, scroll speed, font size, colors, and more
+- **Design Tools**: Color picker, font picker, layout picker, image cropper, and filter presets
+- **Templates**: Multiple templates including Magazine, Minimalist, Flashcard, and Instagram Story
 - **Session Management**: Edit, delete, and share your reading sessions
 
-### 👥 Community
-- **User Profiles**: Customizable display names, avatars, and bios
-- **Social Features**: Follow other learners and track their progress
-- **Progress Tracking**: Monitor your reading speed and improvement over time
+### 🔧 Design System Components
+- **Color Picker**: Select and customize colors for text and background
+- **Font Picker**: Choose from available fonts with Google Fonts integration
+- **Layout Picker**: Select different layout templates
+- **Image Cropper**: Crop and adjust images for your content
+- **Filter Presets**: Apply visual filters to images (grayscale, sepia, blur, etc.)
+- **Border Radius & Decorations**: Customize card appearance
 
 ## Tech Stack
 
 ### Frontend
-- **Framework**: Next.js 14+ with App Router
+- **Framework**: Next.js 16+ with App Router
 - **Language**: TypeScript 5.3+ (strict mode)
 - **Styling**: Tailwind CSS 4+ with shadcn/ui components
-- **State Management**: Zustand 4.4+ for client state
+- **State Management**: Zustand 5.0+ for client state
 - **Animations**: Framer Motion 12+ for engaging UI transitions
 - **Notifications**: Sonner for toast notifications
+- **Color Picker**: react-colorful
+- **Image Cropping**: react-easy-crop
 
 ### Backend
 - **Database**: Supabase (PostgreSQL)
@@ -44,31 +51,52 @@ An innovative English learning application that helps learners improve their rea
 - **Package Manager**: npm
 - **Linting**: ESLint with Next.js config
 - **Type Checking**: TypeScript 5.3+
+- **Testing**: Jest with React Testing Library
 
 ## Project Structure
 
 ```
-glean-v2/
+readflow/
 ├── app/                      # Next.js app directory
 │   ├── auth/                # Authentication pages
 │   ├── stories/             # Story feed page
 │   ├── studio/              # Studio page for creating sessions
 │   ├── teleprompter/        # Teleprompter page
+│   ├── view/[id]/           # View shared sessions
 │   ├── layout.tsx           # Root layout
 │   ├── page.tsx             # Home page
 │   └── globals.css          # Global styles
 ├── components/              # React components
-│   ├── auth/               # Authentication components
-│   ├── home/               # Home page components
-│   ├── stories/            # Story-related components
-│   ├── teleprompter/       # Teleprompter components
-│   └── ui/                 # shadcn/ui components
+│   ├── ai/                  # AI settings components
+│   ├── auth/                # Authentication components
+│   ├── cards/               # Card components (Editor, Preview)
+│   ├── design/              # Design system components
+│   │   ├── ColorPicker.tsx
+│   │   ├── FontPicker.tsx
+│   │   ├── LayoutPicker.tsx
+│   │   ├── ImageCropper.tsx
+│   │   ├── FilterPicker.tsx
+│   │   └── DesignPanel.tsx
+│   ├── home/                # Home page components
+│   ├── stories/             # Story-related components
+│   ├── templates/           # Content templates
+│   │   ├── FlashcardTemplate.tsx
+│   │   ├── InstagramStoryTemplate.tsx
+│   │   ├── MagazineTemplate.tsx
+│   │   └── MinimalistTemplate.tsx
+│   ├── teleprompter/        # Teleprompter components
+│   └── ui/                  # shadcn/ui components
 ├── lib/                    # Utility libraries
 │   ├── contexts/           # React contexts (Auth)
 │   ├── stores/             # Zustand stores
+│   │   ├── design/         # Design system state
+│   │   └── teleprompter/   # Teleprompter state
 │   └── supabase/           # Supabase client functions
 ├── supabase/               # Supabase configuration
 │   └── migrations/         # Database migrations
+├── specs/                  # Feature specifications
+│   └── 002-design-system-asset-manager/
+├── types/                  # TypeScript types
 └── public/                 # Static assets
 ```
 
@@ -85,7 +113,7 @@ glean-v2/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd glean-v2
+   cd readflow
    ```
 
 2. **Install dependencies**
@@ -145,6 +173,15 @@ npm start
 
 # Run linting
 npm run lint
+
+# Run tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in watch mode
+npm run test:watch
 ```
 
 ### Code Style
@@ -167,7 +204,7 @@ npm run lint
 - **Server State**: Use Supabase queries directly in components
 - **Auth State**: Use the `useAuth()` hook from `AuthContext`
 
-### Testing
+## Testing
 
 Tests are configured with Jest and React Testing Library. Run tests with:
 ```bash
@@ -215,6 +252,7 @@ The application uses the following main tables:
 - `stories` - User stories shared from reading sessions
 - `story_views` - Track story views
 - `story_likes` - Track story likes
+- `topics` - Topic categories for content organization
 
 See [`docs/database-schema.md`](docs/database-schema.md) for complete schema documentation.
 
