@@ -283,6 +283,36 @@ export interface ReadingSessionWithStory extends ReadingSession {
 
 /**
  * ============================================================================
+ * TOPICS TABLE
+ * ============================================================================
+ */
+
+/**
+ * Topic row structure from the topics table
+ */
+export interface Topic {
+  id: UUID;
+  created_at: DateTime;
+  title: string | null;
+  content: Json; // TopicData stored as JSONB
+}
+
+/**
+ * Fields that can be inserted into the topics table
+ * Note: id and created_at are typically auto-generated
+ */
+export type TopicInsert = Omit<Topic, 'id' | 'created_at'> & {
+  id?: UUID;
+  created_at?: DateTime;
+};
+
+/**
+ * Fields that can be updated in the topics table
+ */
+export type TopicUpdate = Partial<Pick<Topic, 'title' | 'content'>>;
+
+/**
+ * ============================================================================
  * DATABASE TYPE DEFINITION
  * ============================================================================
  */
@@ -318,6 +348,11 @@ export interface Database {
         Row: StoryLike;
         Insert: StoryLikeInsert;
         Update: StoryLikeUpdate;
+      };
+      topics: {
+        Row: Topic;
+        Insert: TopicInsert;
+        Update: TopicUpdate;
       };
     };
     Views: {

@@ -20,6 +20,7 @@ import { toPng } from 'html-to-image';
 import { toast } from 'sonner';
 import type { TopicData } from '@/types/topic';
 import type { AIConfig } from '@/components/ai/AISettingsDialog';
+import { publishTopic } from '@/lib/supabase/topics';
 
 /**
  * Initial sample data for the card editor
@@ -46,6 +47,7 @@ const STORAGE_KEY = 'studio-card-draft';
 export default function StudioPage() {
   const [data, setData] = useState<TopicData>(initialData);
   const [isExporting, setIsExporting] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
   const [previewScale, setPreviewScale] = useState(0.8);
   const [aiConfig, setAiConfig] = useState<AIConfig | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -186,6 +188,45 @@ export default function StudioPage() {
     }
   }, [data.title]);
 
+  /**
+   * Handle publish card to database
+   */
+  const handlePublish = useCallback(async () => {
+    setIsPublishing(true);
+    try {
+      const { data: result, error } = await publishTopic(data);
+
+      if (error) {
+        toast.error(error.message || 'Failed to publish card');
+        return;
+      }
+
+      if (!result) {
+        toast.error('Failed to publish card');
+        return;
+      }
+
+      // Generate shareable URL
+      const shareUrl = `${window.location.origin}/view/${result.id}`;
+
+      // Copy to clipboard
+      await navigator.clipboard.writeText(shareUrl);
+
+      // Show success toast with the URL
+      toast.success(
+        `Card published! Shareable URL copied to clipboard:\n${shareUrl}`,
+        { duration: 5000 }
+      );
+    } catch (error) {
+      console.error('Publish failed:', error);
+      toast.error(
+        error instanceof Error ? error.message : 'Failed to publish card'
+      );
+    } finally {
+      setIsPublishing(false);
+    }
+  }, [data]);
+
   return (
     <div className="flex h-screen w-full bg-slate-100 overflow-hidden">
       {/* Left Sidebar - Editor Panel (40%) */}
@@ -195,6 +236,8 @@ export default function StudioPage() {
           onChange={handleDataChange}
           onExport={handleExport}
           isExporting={isExporting}
+          onPublish={handlePublish}
+          isPublishing={isPublishing}
           aiConfig={aiConfig}
           onAiConfigChange={setAiConfig}
           onAnalyze={handleAnalyze}
