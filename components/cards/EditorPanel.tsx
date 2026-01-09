@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Lightbulb, Loader2, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -136,7 +137,7 @@ export function EditorPanel({
           />
           <div className="rounded-md bg-muted/50 p-3">
             <p className="text-xs text-muted-foreground">
-              <span className="font-semibold">💡 Tip:</span> Use{" "}
+              <span className="font-semibold flex items-center gap-1"><Lightbulb className="w-4 h-4" /> Tip:</span> Use{" "}
               <code className="px-1 py-0.5 rounded bg-background font-mono text-xs">
                 [word]
               </code>{" "}
@@ -213,12 +214,12 @@ export function EditorPanel({
           >
             {isExporting ? (
               <>
-                <span className="animate-spin mr-2">⏳</span>
+                <Loader2 className="animate-spin mr-2 w-4 h-4" />
                 Rendering...
               </>
             ) : (
               <>
-                <span className="mr-2">📥</span>
+                <Download className="mr-2 w-4 h-4" />
                 Download Image
               </>
             )}

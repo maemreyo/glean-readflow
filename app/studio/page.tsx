@@ -107,12 +107,16 @@ export default function StudioPage() {
 
     try {
       // Generate PNG with 2x pixel ratio for Retina/Mobile quality
+      // Note: fontDomImageLoaded: false is a workaround for "font is undefined" error
+      // in html-to-image library when computing font styles on some browsers
       const dataUrl = await toPng(element, {
         pixelRatio: 2,
         quality: 1,
         backgroundColor: '#ffffff',
         cacheBust: true,
-      });
+        // Skip font loading check to avoid "font is undefined" error
+        fontDomImageLoaded: false,
+      } as Parameters<typeof toPng>[1]);
 
       // Create download link
       const link = document.createElement('a');
