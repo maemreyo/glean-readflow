@@ -46,6 +46,8 @@ export interface DesignConfig {
   borderRadius: number;
   /** Show decorative elements */
   showDecor: boolean;
+  /** Selected photo filter */
+  filter: FilterName;
 }
 
 /**
@@ -60,6 +62,7 @@ export const DEFAULT_DESIGN_CONFIG: DesignConfig = {
   layout: "magazine",
   borderRadius: 12,
   showDecor: true,
+  filter: "none",
 };
 
 /**

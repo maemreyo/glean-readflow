@@ -21,8 +21,6 @@ Auto-generated from all feature plans. Last updated: 2026-01-03
 - localStorage (primary, <1KB), Supabase Storage (audio files, 50MB/file, 500MB total) (011-music-player-widget)
 - [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION] (999-test-feature)
 - [if applicable, e.g., PostgreSQL, CoreData, files or N/A] (999-test-feature)
-- TypeScript 5.3+ (strict mode) + React 18.2+, Next.js 14+, Zustand 4.4+, react-colorful, react-easy-crop, Google Fonts API, Framer Motion, Sonner (toasts), Supabase 2.39+ (002-design-system-asset-manager)
-- localStorage (primary, ~50KB for undo history), Supabase (optional cloud backup for saved cards) (002-design-system-asset-manager)
 
 - TypeScript 5.3+ with strict mode + React 18.2+, Next.js 14+, Zustand 4.4+, Supabase 2.39+, Google Fonts API, react-colorful (001-ui-config-system)
 
@@ -43,7 +41,6 @@ npm test && npm run lint
 TypeScript 5.3+ with strict mode: Follow standard conventions
 
 ## Recent Changes
-- 002-design-system-asset-manager: Added TypeScript 5.3+ (strict mode) + React 18.2+, Next.js 14+, Zustand 4.4+, react-colorful, react-easy-crop, Google Fonts API, Framer Motion, Sonner (toasts), Supabase 2.39+
 - 999-test-feature: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 - 999-test-feature: Added [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 - 999-test-feature: Added [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION] + [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]

@@ -1,16 +1,26 @@
 "use client";
 
 import * as React from "react";
-import { Lightbulb, Loader2, Download, Sparkles, Globe, Palette } from "lucide-react";
+import { Lightbulb, Loader2, Download, Sparkles, Globe, Palette, Crop } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { AISettingsDialog } from "@/components/ai/AISettingsDialog";
 import { DesignPanel } from "@/components/design/DesignPanel";
+import { ImageCropper } from "@/components/design/ImageCropper";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import type { AIConfig } from "@/components/ai/AISettingsDialog";
 import type { TopicData, Vocabulary } from "@/types/topic";
+import { useDesignStore } from "@/lib/stores/design/store";
+import type { ImageCropData } from "@/lib/stores/design/types";
 
 interface EditorPanelProps {
   data: TopicData;
@@ -23,6 +33,8 @@ interface EditorPanelProps {
   onAiConfigChange: (config: AIConfig) => void;
   onAnalyze: (rawText: string) => Promise<{ success: boolean }>;
   isAnalyzing: boolean;
+  /** Optional card ID for design store integration */
+  cardId?: string;
 }
 
 /**
@@ -55,9 +67,13 @@ export function EditorPanel({
   onAiConfigChange,
   onAnalyze,
   isAnalyzing,
+  cardId,
 }: EditorPanelProps) {
   const [rawText, setRawText] = React.useState("");
   const [activeTab, setActiveTab] = React.useState<"content" | "design">("content");
+  const [isCropperOpen, setIsCropperOpen] = React.useState(false);
+  
+  const { imageCropData, setImageCropData } = useDesignStore();
 
   /**
    * Update a single field in the topic data
@@ -103,6 +119,32 @@ export function EditorPanel({
       setRawText("");
     }
   };
+  
+  /**
+   * Handle opening the image cropper dialog
+   */
+  const handleOpenCropper = () => {
+    if (!data.heroImage) {
+      alert("Please add a hero image URL first");
+      return;
+    }
+    setIsCropperOpen(true);
+  };
+  
+  /**
+   * Handle saving crop data from the cropper
+   */
+  const handleSaveCrop = (cropData: ImageCropData) => {
+    if (cardId) {
+      setImageCropData(cardId, cropData);
+    }
+    setIsCropperOpen(false);
+  };
+  
+  /**
+   * Get current crop data for this card
+   */
+  const currentCropData = cardId ? imageCropData[cardId] : undefined;
 
   return (
     <aside className="w-full h-full flex flex-col border-r bg-background">

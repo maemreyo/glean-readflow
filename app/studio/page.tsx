@@ -18,6 +18,8 @@ import { EditorPanel } from '@/components/cards/EditorPanel';
 import { PreviewCard } from '@/components/cards/PreviewCard';
 import { toPng } from 'html-to-image';
 import { toast } from 'sonner';
+import { Undo, Redo } from 'lucide-react';
+import { useDesignStore } from '@/lib/stores/design/store';
 import type { TopicData } from '@/types/topic';
 import type { AIConfig } from '@/components/ai/AISettingsDialog';
 import { publishTopic } from '@/lib/supabase/topics';
@@ -51,6 +53,9 @@ export default function StudioPage() {
   const [previewScale, setPreviewScale] = useState(0.8);
   const [aiConfig, setAiConfig] = useState<AIConfig | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  
+  // Design store for undo/redo
+  const { undo, redo, canUndo, canRedo } = useDesignStore();
 
   /**
    * Load saved draft from localStorage on mount
@@ -69,6 +74,37 @@ export default function StudioPage() {
       console.error('Failed to load saved draft:', error);
     }
   }, []);
+
+  /**
+   * Keyboard shortcuts for undo/redo (Ctrl+Z/Cmd+Z and Ctrl+Shift+Z/Cmd+Shift+Z)
+   */
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Check for Ctrl+Z or Cmd+Z (undo)
+      if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        if (canUndo()) {
+          undo();
+          toast.success('Undo successful');
+        } else {
+          toast.info('Nothing to undo');
+        }
+      }
+      // Check for Ctrl+Shift+Z or Cmd+Shift+Z (redo)
+      else if ((e.ctrlKey || e.metaKey) && e.key === 'z' && e.shiftKey) {
+        e.preventDefault();
+        if (canRedo()) {
+          redo();
+          toast.success('Redo successful');
+        } else {
+          toast.info('Nothing to redo');
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [canUndo, canRedo, undo, redo]);
 
   /**
    * Auto-save to localStorage whenever data changes

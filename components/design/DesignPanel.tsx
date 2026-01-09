@@ -11,14 +11,8 @@ import { ColorPicker } from './ColorPicker';
 import { FontPicker } from './FontPicker';
 import { BorderRadiusPicker } from './BorderRadiusPicker';
 import { DecorationsToggle } from './DecorationsToggle';
-import { LAYOUT_TEMPLATES } from '@/lib/stores/design/layout-templates';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { LayoutPicker } from './LayoutPicker';
+import { FilterPicker } from './FilterPicker';
 import { Button } from '@/components/ui/button';
 import { RotateCcw } from 'lucide-react';
 
@@ -141,33 +135,7 @@ export function DesignPanel({ cardId }: DesignPanelProps) {
         <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
           Layout
         </h3>
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="layout-template" className="text-sm font-medium">
-              Template
-            </label>
-            <Select
-              value={config.layout}
-              onValueChange={(value) => updateConfig({ layout: value as typeof config.layout })}
-            >
-              <SelectTrigger id="layout-template">
-                <SelectValue placeholder="Select a layout" />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(LAYOUT_TEMPLATES).map(([key, template]) => (
-                  <SelectItem key={key} value={key}>
-                    <div className="flex flex-col">
-                      <span className="font-medium">{template.name}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {template.description}
-                      </span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <LayoutPicker cardId={cardId} />
       </div>
       
       {/* Styling Section */}
