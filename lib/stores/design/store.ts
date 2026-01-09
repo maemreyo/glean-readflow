@@ -8,6 +8,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { DesignConfig, ImageCropData } from './types';
 import { DEFAULT_DESIGN_CONFIG } from './types';
+import { storageConfig } from './storage';
 
 /**
  * Design state snapshot for history tracking
@@ -306,6 +307,7 @@ export const useDesignStore = create<DesignStore>()(
     }),
     {
       name: 'design-storage',
+      storage: storageConfig,
       partialize: (state) => ({
         globalDesignConfig: state.globalDesignConfig,
         cardDesignConfigs: state.cardDesignConfigs,

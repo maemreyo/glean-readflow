@@ -55,7 +55,7 @@ export default function StudioPage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   
   // Design store for undo/redo
-  const { undo, redo, canUndo, canRedo } = useDesignStore();
+  const { undo, redo, canUndo, canRedo, clearHistory } = useDesignStore();
 
   /**
    * Load saved draft from localStorage on mount
@@ -242,6 +242,9 @@ export default function StudioPage() {
         return;
       }
 
+      // Clear undo/redo history after successful publish
+      clearHistory();
+
       // Generate shareable URL
       const shareUrl = `${window.location.origin}/view/${result.id}`;
 
@@ -290,10 +293,45 @@ export default function StudioPage() {
             <p className="text-xs text-slate-500">Real-time card preview</p>
           </div>
           
-          {/* Scale Controls */}
+          {/* Controls */}
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-600">Zoom:</span>
+            {/* Undo/Redo Buttons */}
             <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-1">
+              <button
+                onClick={() => {
+                  if (canUndo()) {
+                    undo();
+                    toast.success('Undo successful');
+                  } else {
+                    toast.info('Nothing to undo');
+                  }
+                }}
+                disabled={!canUndo()}
+                className="p-2 hover:bg-white rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                title="Undo (Ctrl+Z / Cmd+Z)"
+              >
+                <Undo className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => {
+                  if (canRedo()) {
+                    redo();
+                    toast.success('Redo successful');
+                  } else {
+                    toast.info('Nothing to redo');
+                  }
+                }}
+                disabled={!canRedo()}
+                className="p-2 hover:bg-white rounded transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                title="Redo (Ctrl+Shift+Z / Cmd+Shift+Z)"
+              >
+                <Redo className="w-4 h-4" />
+              </button>
+            </div>
+            
+            {/* Scale Controls */}
+            <div className="flex items-center gap-1 bg-slate-100 rounded-lg p-1">
+              <span className="text-sm text-slate-600 pl-2">Zoom:</span>
               <button
                 onClick={() => setPreviewScale(Math.max(0.5, previewScale - 0.1))}
                 className="px-2 py-1 text-sm hover:bg-white rounded transition-colors disabled:opacity-50"

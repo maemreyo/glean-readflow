@@ -26,8 +26,8 @@
 
 **Purpose**: Project initialization and dependency installation
 
-- [ ] T001 Install react-colorful and react-easy-crop dependencies via npm
-- [ ] T002 [P] Create directory structure: lib/stores/design/, components/design/, components/templates/
+- [x] T001 Install react-colorful and react-easy-crop dependencies via npm
+- [x] T002 [P] Create directory structure: lib/stores/design/, components/design/, components/templates/
 
 ---
 
@@ -37,15 +37,15 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Create type definitions for DesignConfig, FontFamily, LayoutTemplate, FilterName, ImageCropData in lib/stores/design/types.ts
-- [ ] T004 Create DEFAULT_DESIGN_CONFIG constant in lib/stores/design/types.ts
-- [ ] T005 [P] Create FILTER_PRESETS registry with 7 filter definitions in lib/stores/design/filter-presets.ts
-- [ ] T006 [P] Create LAYOUT_TEMPLATES registry with 4 template configurations in lib/stores/design/layout-templates.ts
-- [ ] T007 Create Zustand store with DesignStore interface, undo/redo middleware, and localStorage persistence in lib/stores/design/store.ts
-- [ ] T008 Implement setGlobalConfig, setCardConfig, setImageCropData actions in lib/stores/design/store.ts
-- [ ] T009 Implement undo, redo, canUndo, canRedo, clearHistory actions in lib/stores/design/store.ts
-- [ ] T010 Implement getEffectiveConfig helper for merging global and card configs in lib/stores/design/store.ts
-- [ ] T011 Add Google Fonts configuration (Inter, Playfair Display, Roboto Slab, Lato, Montserrat, Merriweather, Open Sans) in app/layout.tsx using next/font
+- [x] T003 Create type definitions for DesignConfig, FontFamily, LayoutTemplate, FilterName, ImageCropData in lib/stores/design/types.ts
+- [x] T004 Create DEFAULT_DESIGN_CONFIG constant in lib/stores/design/types.ts
+- [x] T005 [P] Create FILTER_PRESETS registry with 7 filter definitions in lib/stores/design/filter-presets.ts
+- [x] T006 [P] Create LAYOUT_TEMPLATES registry with 4 template configurations in lib/stores/design/layout-templates.ts
+- [x] T007 Create Zustand store with DesignStore interface, undo/redo middleware, and localStorage persistence in lib/stores/design/store.ts
+- [x] T008 Implement setGlobalConfig, setCardConfig, setImageCropData actions in lib/stores/design/store.ts
+- [x] T009 Implement undo, redo, canUndo, canRedo, clearHistory actions in lib/stores/design/store.ts
+- [x] T010 Implement getEffectiveConfig helper for merging global and card configs in lib/stores/design/store.ts
+- [x] T011 Add Google Fonts configuration (Inter, Playfair Display, Roboto Slab, Lato, Montserrat, Merriweather, Open Sans) in app/layout.tsx using next/font
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -59,14 +59,14 @@
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] Create ColorPicker component with HexColorPicker integration in components/design/ColorPicker.tsx
-- [ ] T013 [P] Create font selector dropdown component with Label in components/design/FontPicker.tsx
-- [ ] T014 [P] Create border radius slider component with Label in components/design/BorderRadiusPicker.tsx
-- [ ] T015 [P] Create decorations toggle switch component in components/design/DecorationsToggle.tsx
-- [ ] T016 Create DesignPanel component integrating all design controls (ColorPicker, FontPicker, BorderRadiusPicker, DecorationsToggle) in components/design/DesignPanel.tsx
-- [ ] T017 Update PreviewCard component to apply DesignConfig styles (themeColor, accentColor, fonts, borderRadius, showDecor) in components/cards/PreviewCard.tsx
-- [ ] T018 Update Studio page to use design store and connect DesignPanel to preview in app/studio/page.tsx
-- [ ] T019 Implement real-time preview updates (<50ms delay) for design changes in components/cards/PreviewCard.tsx
+- [x] T012 [P] Create ColorPicker component with HexColorPicker integration in components/design/ColorPicker.tsx
+- [x] T013 [P] Create font selector dropdown component with Label in components/design/FontPicker.tsx
+- [x] T014 [P] Create border radius slider component with Label in components/design/BorderRadiusPicker.tsx
+- [x] T015 [P] Create decorations toggle switch component in components/design/DecorationsToggle.tsx
+- [x] T016 Create DesignPanel component integrating all design controls (ColorPicker, FontPicker, BorderRadiusPicker, DecorationsToggle) in components/design/DesignPanel.tsx
+- [x] T017 Update PreviewCard component to apply DesignConfig styles (themeColor, accentColor, fonts, borderRadius, showDecor) in components/cards/PreviewCard.tsx
+- [x] T018 Update Studio page to use design store and connect DesignPanel to preview in app/studio/page.tsx
+- [x] T019 Implement real-time preview updates (<50ms delay) for design changes in components/cards/PreviewCard.tsx
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -80,12 +80,12 @@
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] Create ImageCropper component using react-easy-crop with pan and zoom in components/design/ImageCropper.tsx
-- [ ] T021 [P] Create cropper state management (crop, zoom, croppedArea) in components/design/ImageCropper.tsx
-- [ ] T022 [P] Create zoom slider component (1-3x range) in components/design/ImageCropper.tsx
-- [ ] T023 [P] Create Apply Crop and Cancel button handlers in components/design/ImageCropper.tsx
-- [ ] T024 Implement percentage-based crop coordinate calculation for responsive behavior in components/design/ImageCropper.tsx
-- [ ] T025 Create cropped area percentage to pixel conversion helper in lib/stores/design/utils.ts
+- [x] T020 [P] Create ImageCropper component using react-easy-crop with pan and zoom in components/design/ImageCropper.tsx
+- [x] T021 [P] Create cropper state management (crop, zoom, croppedArea) in components/design/ImageCropper.tsx
+- [x] T022 [P] Create zoom slider component (1-3x range) in components/design/ImageCropper.tsx
+- [x] T023 [P] Create Apply Crop and Cancel button handlers in components/design/ImageCropper.tsx
+- [x] T024 Implement percentage-based crop coordinate calculation for responsive behavior in components/design/ImageCropper.tsx
+- [x] T025 Create cropped area percentage to pixel conversion helper in lib/stores/design/utils.ts
 - [x] T026 Update PreviewCard to apply object-position CSS with crop data in components/cards/PreviewCard.tsx
 - [x] T027 Update PreviewCard to apply zoom transform with crop data in components/cards/PreviewCard.tsx
 - [x] T028 Integrate ImageCropper into EditorPanel with dialog/modal in components/cards/EditorPanel.tsx
@@ -103,14 +103,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T030 [P] Create MagazineTemplate component (top image, text below) in components/templates/MagazineTemplate.tsx
-- [ ] T031 [P] Create FlashcardTemplate component (centered text, optional image) in components/templates/FlashcardTemplate.tsx
-- [ ] T032 [P] Create InstagramStoryTemplate component (full-bleed background, overlay text) in components/templates/InstagramStoryTemplate.tsx
-- [ ] T033 [P] Create MinimalistTemplate component (clean design, whitespace, no image) in components/templates/MinimalistTemplate.tsx
-- [ ] T034 Apply DesignConfig styles (colors, fonts, borderRadius, decorations) in each template component
-- [ ] T035 Create TemplateRenderer switch component routing to correct template based on layout in components/design/TemplateRenderer.tsx
-- [ ] T036 Create LayoutPicker component with template thumbnails in components/design/LayoutPicker.tsx
-- [ ] T037 Integrate LayoutPicker into DesignPanel in components/design/DesignPanel.tsx
+- [x] T030 [P] Create MagazineTemplate component (top image, text below) in components/templates/MagazineTemplate.tsx
+- [x] T031 [P] Create FlashcardTemplate component (centered text, optional image) in components/templates/FlashcardTemplate.tsx
+- [x] T032 [P] Create InstagramStoryTemplate component (full-bleed background, overlay text) in components/templates/InstagramStoryTemplate.tsx
+- [x] T033 [P] Create MinimalistTemplate component (clean design, whitespace, no image) in components/templates/MinimalistTemplate.tsx
+- [x] T034 Apply DesignConfig styles (colors, fonts, borderRadius, decorations) in each template component
+- [x] T035 Create TemplateRenderer switch component routing to correct template based on layout in components/design/TemplateRenderer.tsx
+- [x] T036 Create LayoutPicker component with template thumbnails in components/design/LayoutPicker.tsx
+- [x] T037 Integrate LayoutPicker into DesignPanel in components/design/DesignPanel.tsx
 - [x] T038 Update PreviewCard to use TemplateRenderer for layout switching in components/cards/PreviewCard.tsx
 - [x] T039 Verify template switching preserves all custom settings (colors, fonts, filters, crop) in components/design/TemplateRenderer.tsx
 
@@ -126,9 +126,9 @@
 
 ### Implementation for User Story 4
 
-- [ ] T040 [P] Verify FILTER_PRESETS registry has all 7 filter definitions with correct CSS strings in lib/stores/design/filter-presets.ts
-- [ ] T041 Create FilterPicker component with filter option buttons in components/design/FilterPicker.tsx
-- [ ] T042 Create filter preview thumbnails for each preset in components/design/FilterPicker.tsx
+- [x] T040 [P] Verify FILTER_PRESETS registry has all 7 filter definitions with correct CSS strings in lib/stores/design/filter-presets.ts
+- [x] T041 Create FilterPicker component with filter option buttons in components/design/FilterPicker.tsx
+- [x] T042 Create filter preview thumbnails for each preset in components/design/FilterPicker.tsx
 - [x] T043 Integrate FilterPicker into DesignPanel in components/design/DesignPanel.tsx
 - [x] T044 Update MagazineTemplate to apply filter CSS to image in components/templates/MagazineTemplate.tsx
 - [x] T045 [P] Update FlashcardTemplate to apply filter CSS to image in components/templates/FlashcardTemplate.tsx
@@ -143,13 +143,13 @@
 
 **Purpose**: Implement unified undo/redo tracking both design and content changes with 50-step history
 
-- [ ] T048 Implement time-travel history middleware in Zustand store in lib/stores/design/store.ts
-- [ ] T049 Add keyboard shortcuts (Ctrl+Z/Cmd+Z for undo, Ctrl+Shift+Z/Cmd+Shift+Z for redo) in app/studio/page.tsx
-- [ ] T050 Implement history state capture on design changes in lib/stores/design/store.ts
-- [ ] T051 Implement history state capture on content changes in lib/stores/design/store.ts
-- [ ] T052 Implement 50-step history limit with memory budget enforcement (~50KB) in lib/stores/design/store.ts
-- [ ] T053 Clear history on card save to prevent stale state in lib/stores/design/store.ts
-- [ ] T054 Add undo/redo button controls in Studio page UI in app/studio/page.tsx
+- [x] T048 Implement time-travel history middleware in Zustand store in lib/stores/design/store.ts
+- [x] T049 Add keyboard shortcuts (Ctrl+Z/Cmd+Z for undo, Ctrl+Shift+Z/Cmd+Shift+Z for redo) in app/studio/page.tsx
+- [x] T050 Implement history state capture on design changes in lib/stores/design/store.ts
+- [x] T051 Implement history state capture on content changes in lib/stores/design/store.ts
+- [x] T052 Implement 50-step history limit with memory budget enforcement (~50KB) in lib/stores/design/store.ts
+- [x] T053 Clear history on card save to prevent stale state in lib/stores/design/store.ts
+- [x] T054 Add undo/redo button controls in Studio page UI in app/studio/page.tsx
 
 ---
 
@@ -157,17 +157,17 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T055 [P] Add error handling for localStorage failures (private browsing, quota exceeded) in lib/stores/design/store.ts
-- [ ] T056 [P] Add debounced persistence (500ms) for design config changes in lib/stores/design/store.ts
-- [ ] T057 Add accessibility attributes (ARIA labels, keyboard navigation) to all design controls in components/design/*.tsx
-- [ ] T058 Add responsive design for mobile, tablet, desktop viewports in components/design/*.tsx
-- [ ] T059 Add loading states for font loading in components/design/DesignPanel.tsx
-- [ ] T060 Add error boundaries for cropper component failures in components/design/ImageCropper.tsx
-- [ ] T061 Add validation for hex color format in components/design/ColorPicker.tsx
-- [ ] T062 Add validation for image crop data ranges (0-100) in lib/stores/design/utils.ts
-- [ ] T063 Add toast notifications for design actions using Sonner in app/studio/page.tsx
-- [ ] T064 Add "Reset to Default" button for design settings in components/design/DesignPanel.tsx
-- [ ] T065 Add lazy loading for filter preview thumbnails in components/design/FilterPicker.tsx
+- [x] T055 [P] Add error handling for localStorage failures (private browsing, quota exceeded) in lib/stores/design/store.ts
+- [x] T056 [P] Add debounced persistence (500ms) for design config changes in lib/stores/design/store.ts
+- [x] T057 Add accessibility attributes (ARIA labels, keyboard navigation) to all design controls in components/design/*.tsx
+- [x] T058 Add responsive design for mobile, tablet, desktop viewports in components/design/*.tsx
+- [x] T059 Add loading states for font loading in components/design/DesignPanel.tsx
+- [x] T060 Add error boundaries for cropper component failures in components/design/ImageCropper.tsx
+- [x] T061 Add validation for hex color format in components/design/ColorPicker.tsx
+- [x] T062 Add validation for image crop data ranges (0-100) in lib/stores/design/utils.ts
+- [x] T063 Add toast notifications for design actions using Sonner in app/studio/page.tsx
+- [x] T064 Add "Reset to Default" button for design settings in components/design/DesignPanel.tsx
+- [x] T065 Add lazy loading for filter preview thumbnails in components/design/FilterPicker.tsx
 
 ---
 

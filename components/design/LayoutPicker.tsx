@@ -72,15 +72,25 @@ export function LayoutPicker({ cardId }: LayoutPickerProps) {
 
   return (
     <div className="space-y-3">
-      <Label>Layout Template</Label>
-      <div className="grid grid-cols-2 gap-3">
+      <Label htmlFor="layout-grid" className="text-sm font-medium">
+        Layout Template
+      </Label>
+      <div
+        id="layout-grid"
+        className="grid grid-cols-2 gap-3"
+        role="listbox"
+        aria-label="Layout templates"
+      >
         {layoutOptions.map((option) => (
           <button
             key={option.id}
             type="button"
             onClick={() => handleLayoutChange(option.id)}
+            role="option"
+            aria-selected={currentLayout === option.id}
+            aria-label={`Select ${option.name} layout: ${option.description}`}
             className={`
-              p-4 rounded-lg border-2 transition-all text-left
+              p-4 rounded-lg border-2 transition-all text-left focus:outline-none focus:ring-2 focus:ring-ring
               ${
                 currentLayout === option.id
                   ? 'border-primary bg-primary/5 ring-2 ring-primary/20'
@@ -89,7 +99,7 @@ export function LayoutPicker({ cardId }: LayoutPickerProps) {
             `}
           >
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-2xl">{option.icon}</span>
+              <span className="text-2xl" aria-hidden="true">{option.icon}</span>
               <span className="font-semibold">{option.name}</span>
             </div>
             <p className="text-xs text-muted-foreground">
@@ -98,7 +108,7 @@ export function LayoutPicker({ cardId }: LayoutPickerProps) {
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground" id="layout-description">
         Choose a layout template. Your colors, fonts, and filters will be preserved.
       </p>
     </div>
