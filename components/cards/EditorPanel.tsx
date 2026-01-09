@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { Lightbulb, Loader2, Download } from "lucide-react";
+import { Lightbulb, Loader2, Download, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { AISettingsDialog } from "@/components/ai/AISettingsDialog";
+import type { AIConfig } from "@/components/ai/AISettingsDialog";
 import type { TopicData, Vocabulary } from "@/types/topic";
 
 interface EditorPanelProps {
@@ -13,6 +15,10 @@ interface EditorPanelProps {
   onChange: (data: TopicData) => void;
   onExport: () => void;
   isExporting?: boolean;
+  aiConfig: AIConfig | null;
+  onAiConfigChange: (config: AIConfig) => void;
+  onAnalyze: (rawText: string) => Promise<{ success: boolean }>;
+  isAnalyzing: boolean;
 }
 
 /**
@@ -30,13 +36,20 @@ const emptyVocabulary: Vocabulary = {
  *
  * This left sidebar component allows users to input and edit all card data
  * including title, hero content, main text in both languages, and vocabulary.
+ * Also includes AI-powered content generation functionality.
  */
 export function EditorPanel({
   data,
   onChange,
   onExport,
   isExporting = false,
+  aiConfig,
+  onAiConfigChange,
+  onAnalyze,
+  isAnalyzing,
 }: EditorPanelProps) {
+  const [rawText, setRawText] = React.useState("");
+
   /**
    * Update a single field in the topic data
    */
@@ -71,17 +84,75 @@ export function EditorPanel({
     updateField("vocabList", newVocabList);
   };
 
+  /**
+   * Handle AI Magic Fill button click
+   */
+  const handleAnalyzeClick = async () => {
+    const result = await onAnalyze(rawText);
+    if (result.success) {
+      // Clear the raw text input after successful generation
+      setRawText("");
+    }
+  };
+
   return (
     <aside className="w-full h-full overflow-y-auto border-r bg-background p-6">
       <div className="max-w-2xl mx-auto space-y-6">
         {/* Header */}
         <div className="border-b pb-4">
-          <h2 className="text-2xl font-bold tracking-tight">
-            Content Editor
-          </h2>
-          <p className="text-sm text-muted-foreground mt-1">
-            Edit your educational content card below
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">
+                Content Editor
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Edit your educational content card below
+              </p>
+            </div>
+            <AISettingsDialog onConfigChange={onAiConfigChange} />
+          </div>
+        </div>
+
+        {/* AI Input Section */}
+        <div className="rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-4 space-y-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-purple-600" />
+            <Label htmlFor="ai-input" className="text-base font-semibold text-slate-700">
+              AI Content Generation
+            </Label>
+          </div>
+          <Textarea
+            id="ai-input"
+            value={rawText}
+            onChange={(e) => setRawText(e.target.value)}
+            placeholder="Paste English article here for AI analysis..."
+            rows={6}
+            className="resize-y bg-white"
+            disabled={isAnalyzing}
+          />
+          <Button
+            onClick={handleAnalyzeClick}
+            disabled={isAnalyzing || !aiConfig}
+            className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+            size="lg"
+          >
+            {isAnalyzing ? (
+              <>
+                <Loader2 className="animate-spin mr-2 w-4 h-4" />
+                ✨ Analyzing...
+              </>
+            ) : (
+              <>
+                <Sparkles className="mr-2 w-4 h-4" />
+                ✨ AI Magic Fill
+              </>
+            )}
+          </Button>
+          {!aiConfig && (
+            <p className="text-xs text-amber-600 text-center">
+              ⚠️ Please configure AI settings first using the settings icon above
+            </p>
+          )}
         </div>
 
         {/* Topic Title */}

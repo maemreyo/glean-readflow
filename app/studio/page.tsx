@@ -8,6 +8,7 @@
  * - Live preview of the card with real-time updates
  * - Export to PNG image functionality
  * - Auto-save to localStorage
+ * - AI-powered content generation
  *
  * @module app/studio/page
  */
@@ -18,6 +19,7 @@ import { PreviewCard } from '@/components/cards/PreviewCard';
 import { toPng } from 'html-to-image';
 import { toast } from 'sonner';
 import type { TopicData } from '@/types/topic';
+import type { AIConfig } from '@/components/ai/AISettingsDialog';
 
 /**
  * Initial sample data for the card editor
@@ -45,6 +47,8 @@ export default function StudioPage() {
   const [data, setData] = useState<TopicData>(initialData);
   const [isExporting, setIsExporting] = useState(false);
   const [previewScale, setPreviewScale] = useState(0.8);
+  const [aiConfig, setAiConfig] = useState<AIConfig | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   /**
    * Load saved draft from localStorage on mount
@@ -93,6 +97,55 @@ export default function StudioPage() {
   }, []);
 
   /**
+   * Handle AI text analysis and content generation
+   */
+  const handleAnalyze = useCallback(async (rawText: string) => {
+    if (!aiConfig) {
+      toast.error("Please configure AI settings first");
+      return { success: false };
+    }
+    if (!rawText.trim()) {
+      toast.error("Please enter text to analyze");
+      return { success: false };
+    }
+
+    setIsAnalyzing(true);
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": aiConfig.apiKey,
+        },
+        body: JSON.stringify({
+          rawText,
+          provider: aiConfig.provider,
+          modelName: aiConfig.modelName,
+          baseUrl: aiConfig.baseUrl,
+        }),
+      });
+
+      const result = await res.json();
+
+      if (res.ok) {
+        // Update all form fields with AI-generated data
+        setData(result);
+        toast.success("Content generated successfully!");
+        return { success: true };
+      } else {
+        toast.error(result.error || "Failed to generate content");
+        return { success: false };
+      }
+    } catch (error) {
+      console.error("AI Error:", error);
+      toast.error("Failed to connect to AI service");
+      return { success: false };
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }, [aiConfig]);
+
+  /**
    * Export the card as a PNG image
    */
   const handleExport = useCallback(async () => {
@@ -107,15 +160,15 @@ export default function StudioPage() {
 
     try {
       // Generate PNG with 2x pixel ratio for Retina/Mobile quality
-      // Note: fontDomImageLoaded: false is a workaround for "font is undefined" error
+      // Note: skipFonts option is used as a workaround for "font is undefined" error
       // in html-to-image library when computing font styles on some browsers
       const dataUrl = await toPng(element, {
         pixelRatio: 2,
         quality: 1,
         backgroundColor: '#ffffff',
         cacheBust: true,
-        // Skip font loading check to avoid "font is undefined" error
-        fontDomImageLoaded: false,
+        // Skip font processing to avoid "font is undefined" error
+        skipFonts: true,
       } as Parameters<typeof toPng>[1]);
 
       // Create download link
@@ -142,6 +195,10 @@ export default function StudioPage() {
           onChange={handleDataChange}
           onExport={handleExport}
           isExporting={isExporting}
+          aiConfig={aiConfig}
+          onAiConfigChange={setAiConfig}
+          onAnalyze={handleAnalyze}
+          isAnalyzing={isAnalyzing}
         />
       </div>
 
