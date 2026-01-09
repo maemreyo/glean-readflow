@@ -9,6 +9,63 @@ handoffs:
     prompt: Create a plan for the spec. I am building with...
 ---
 
+> **Prerequisite Scripts**: This command uses two scripts for context initialization:
+>
+> ### 1. setup-specify-idea.py
+> Find brainstorm file and spec template for spec creation.
+>
+> ```text
+> Usage: python3 setup-specify-idea.py [--json] [brainstorm_file]
+>
+> OPTIONS:
+>   --json, -h          Output results in JSON format
+>   brainstorm_file     Optional path to brainstorm file (absolute or relative)
+>
+> OUTPUTS:
+>   JSON object with:
+>   - BRAINSTORM_FILE: Path to the brainstorm file
+>   - SPEC_TEMPLATE: Path to the spec template
+>   - DESIGN_FILE: Path to the design file
+>
+> BRAINSTORM FILE SEARCH ORDER:
+>   1. User-provided path (if specified)
+>   2. .zo/brainstorms/ (primary location)
+>   3. FEATURE_DIR/brainstorms/ (legacy)
+>   4. docs/brainstorms/ (legacy)
+>
+> EXAMPLES:
+>   python3 setup-specify-idea.py
+>   python3 setup-specify-idea.py --json
+>   python3 setup-specify-idea.py path/to/brainstorm.md
+> ```
+>
+> ### 2. create-feature-from-idea.py
+> Create a new feature from an idea description.
+>
+> ```text
+> Usage: python3 create-feature-from-idea.py [--json] [--short-name <name>] [--number N] <feature_description>
+>
+> OPTIONS:
+>   --json              Output in JSON format
+>   --short-name <name> Provide a custom short name (2-4 words) for the branch
+>   --number N          Specify branch number manually (overrides auto-detection)
+>   --help, -h          Show this help message
+>   feature_description Feature description (positional argument)
+>
+> OUTPUTS:
+>   JSON object with:
+>   - BRANCH_NAME: The created branch name (e.g., 001-user-auth)
+>   - SPEC_FILE: Path to the created spec file
+>   - FEATURE_NUM: The feature number (e.g., 001)
+>
+> ENVIRONMENT VARIABLES:
+>   - SPECIFY_FEATURE: Set to the branch name
+>
+> EXAMPLES:
+>   python3 create-feature-from-idea.py --json "Add user authentication system" --short-name "user-auth"
+>   python3 create-feature-from-idea.py --json "Implement OAuth2 integration for API" --number 5
+> ```
+
 ## User Input
 
 ```text
@@ -26,7 +83,7 @@ $ARGUMENTS
 
 1.  Run the setup script to find the brainstorm file:
     ```bash
-    .zo/scripts/bash/setup-specify-idea.sh --json $ARGUMENTS
+    python3 .zo/scripts/python/setup-specify-idea.py --json $ARGUMENTS
     ```
 2.  Parse JSON output to get `BRAINSTORM_FILE`, `SPEC_TEMPLATE`, `DESIGN_FILE`, and check for `--design` flag.
 3.  **Read the content** of `BRAINSTORM_FILE` and `SPEC_TEMPLATE`.
@@ -68,7 +125,7 @@ Given the synthesized feature description:
        - Use N+1 for the new branch number
 
 3.  **Create Branch**:
-    *   Run `.zo/scripts/bash/create-feature-from-idea.sh --json --number N+1 --short-name "short-name" "Synthesized Description"`
+    *   Run `python3 .zo/scripts/python/create-feature-from-idea.py --json --number N+1 --short-name "short-name" "Synthesized Description"`
     *   Parse JSON output to get `BRANCH_NAME` and `SPEC_FILE`.
 
 ### 4. Specification Generation
