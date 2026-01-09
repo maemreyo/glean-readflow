@@ -19,15 +19,12 @@ Object.defineProperty(global, 'localStorage', {
   writable: true,
 });
 
-// Mock window.location
-Object.defineProperty(global, 'location', {
-  value: {
-    origin: 'http://localhost:3000',
-    pathname: '/',
-    href: 'http://localhost:3000/',
-  },
-  writable: true,
-});
+// Mock window.location - jsdom already defines it, so we just update the values
+global.location = {
+  origin: 'http://localhost:3000',
+  pathname: '/',
+  href: 'http://localhost:3000/',
+};
 
 // Mock window.matchMedia
 Object.defineProperty(global, 'matchMedia', {
