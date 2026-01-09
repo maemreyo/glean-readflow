@@ -9,10 +9,14 @@
 
 'use client';
 
+'use client';
+
 import React from 'react';
 import Image from 'next/image';
 import { TopicData } from '@/types/topic';
 import { renderHighlightedText } from '@/lib/text-parser';
+import { useDesignStore } from '@/lib/stores/design/store';
+import type { DesignConfig } from '@/lib/stores/design/types';
 
 /**
  * Props for the PreviewCard component
@@ -22,6 +26,10 @@ export interface PreviewCardProps {
   data: TopicData;
   /** Scale factor for preview (1 = full size, 0.5 = half size, etc.) */
   scale?: number;
+  /** Optional card ID for per-card configuration */
+  cardId?: string;
+  /** Optional design config override (for testing) */
+  designConfig?: DesignConfig;
 }
 
 /**
@@ -42,10 +50,33 @@ export interface PreviewCardProps {
  * />
  * ```
  */
-export function PreviewCard({ data, scale = 1 }: PreviewCardProps) {
+export function PreviewCard({
+  data,
+  scale = 1,
+  cardId,
+  designConfig: designConfigOverride
+}: PreviewCardProps) {
+  // Get design config from store or use override
+  const { getEffectiveConfig } = useDesignStore();
+  const designConfig = designConfigOverride || (cardId ? getEffectiveConfig(cardId) : useDesignStore.getState().globalDesignConfig);
+
   const containerStyle = {
     transform: `scale(${scale})`,
     transformOrigin: 'top center' as const,
+  };
+
+  // Create font style object
+  const headingFontStyle = {
+    fontFamily: designConfig.fontHeading.replace(/ /g, '-').toLowerCase(),
+  };
+  
+  const bodyFontStyle = {
+    fontFamily: designConfig.fontBody.replace(/ /g, '-').toLowerCase(),
+  };
+
+  // Border radius style
+  const borderRadiusStyle = {
+    borderRadius: `${designConfig.borderRadius}px`,
   };
 
   return (
@@ -56,32 +87,46 @@ export function PreviewCard({ data, scale = 1 }: PreviewCardProps) {
         style={scale !== 1 ? containerStyle : undefined}
       >
         {/* Header Section */}
-        <header className="px-12 pt-10 pb-6">
-          <h1 className="text-4xl font-extrabold uppercase tracking-tight leading-tight">
+        <header className="px-12 pt-10 pb-6" style={borderRadiusStyle}>
+          <h1
+            className="text-4xl font-extrabold uppercase tracking-tight leading-tight"
+            style={headingFontStyle}
+          >
             Hot Topic Reading:{' '}
-            <span className="text-[#2b6cb0]">{data.title}</span>
-            <span className="text-[#4fafe6]">.</span>
+            <span style={{ color: designConfig.themeColor }}>{data.title}</span>
+            <span style={{ color: designConfig.accentColor }}>.</span>
           </h1>
         </header>
 
         {/* Hero Section */}
-        <section className="relative w-full h-64 bg-slate-200 mb-8">
+        <section className="relative w-full h-64 bg-slate-200 mb-8" style={borderRadiusStyle}>
           {data.heroImage && (
             <Image
               src={data.heroImage}
               alt={data.title}
               fill
               className="object-cover grayscale-[20%] contrast-125"
+              style={{ borderRadius: `${designConfig.borderRadius}px` }}
               priority
             />
           )}
           {/* Quote Overlay */}
           {data.heroQuote && (
             <div className="absolute bottom-0 right-0 max-w-md bg-gradient-to-l from-black/60 to-transparent px-6 py-4">
-              <p className="text-white italic text-lg leading-relaxed">
+              <p
+                className="text-white italic text-lg leading-relaxed"
+                style={bodyFontStyle}
+              >
                 &ldquo;{data.heroQuote}&rdquo;
               </p>
             </div>
+          )}
+          {/* Decorative Element */}
+          {designConfig.showDecor && (
+            <div
+              className="absolute top-4 right-4 w-8 h-8 rounded-full opacity-50"
+              style={{ backgroundColor: designConfig.accentColor }}
+            />
           )}
         </section>
 
@@ -91,14 +136,20 @@ export function PreviewCard({ data, scale = 1 }: PreviewCardProps) {
           <div className="col-span-8 space-y-8">
             {/* English Content */}
             <section className="prose prose-lg max-w-none">
-              <div className="text-gray-900 leading-relaxed">
+              <div className="leading-relaxed" style={{ ...bodyFontStyle, color: designConfig.themeColor }}>
                 {renderHighlightedText(data.mainContentEn)}
               </div>
             </section>
 
             {/* Vietnamese Content */}
-            <section className="bg-gray-50 border-l-4 border-[#4fafe6] px-6 py-4">
-              <div className="text-gray-600 leading-relaxed">
+            <section
+              className="border-l-4 px-6 py-4"
+              style={{
+                borderColor: designConfig.accentColor,
+                backgroundColor: 'rgba(0, 0, 0, 0.02)'
+              }}
+            >
+              <div className="leading-relaxed" style={bodyFontStyle}>
                 {renderHighlightedText(data.mainContentVn)}
               </div>
             </section>
@@ -107,29 +158,39 @@ export function PreviewCard({ data, scale = 1 }: PreviewCardProps) {
           {/* Right Column - Vocabulary List */}
           <aside className="col-span-4">
             <div className="sticky top-4">
-              <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#2b6cb0]">
+              <h2
+                className="text-xl font-bold mb-4 pb-2 border-b-2"
+                style={{
+                  ...headingFontStyle,
+                  color: designConfig.themeColor,
+                  borderBottomColor: designConfig.accentColor
+                }}
+              >
                 Vocabulary
               </h2>
-              <div className="max-h-[600px] overflow-y-auto pr-2 space-y-4">
+              <div className="max-h-[600px] overflow-y-auto pr-2 space-y-4" style={bodyFontStyle}>
                 {data.vocabList.map((vocab, index) => (
-                  <div key={index} className="pb-3 border-b border-gray-200 last:border-0">
+                  <div key={index} className="pb-3 border-b last:border-0" style={{ borderColor: `${designConfig.accentColor}40` }}>
                     {/* Word with Type */}
                     <div className="flex items-baseline gap-2 mb-1">
-                      <span className="text-[#2b6cb0] font-bold text-lg">
+                      <span
+                        className="font-bold text-lg"
+                        style={{ color: designConfig.themeColor }}
+                      >
                         {vocab.word}
                       </span>
-                      <span className="text-gray-400 text-sm">
+                      <span className="text-sm opacity-60">
                         {vocab.type}
                       </span>
                     </div>
                     {/* Pronunciation */}
                     {vocab.pronunciation && (
-                      <div className="font-mono text-sm text-gray-500 mb-1">
+                      <div className="font-mono text-sm opacity-75 mb-1">
                         /{vocab.pronunciation}/
                       </div>
                     )}
                     {/* Meaning */}
-                    <div className="text-gray-700 text-sm leading-relaxed">
+                    <div className="text-sm leading-relaxed opacity-90">
                       {vocab.meaning}
                     </div>
                   </div>
