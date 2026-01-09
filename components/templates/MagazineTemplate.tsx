@@ -73,6 +73,7 @@ export function MagazineTemplate({
                 objectPosition: cropData ? `${cropData.x}% ${cropData.y}%` : 'center',
                 transform: cropData ? `scale(${cropData.zoom})` : undefined,
                 transformOrigin: 'center center',
+                filter: FILTER_PRESETS[designConfig.filter].filter,
               }}
               priority
             />

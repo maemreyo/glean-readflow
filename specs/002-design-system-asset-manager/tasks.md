@@ -86,10 +86,10 @@
 - [ ] T023 [P] Create Apply Crop and Cancel button handlers in components/design/ImageCropper.tsx
 - [ ] T024 Implement percentage-based crop coordinate calculation for responsive behavior in components/design/ImageCropper.tsx
 - [ ] T025 Create cropped area percentage to pixel conversion helper in lib/stores/design/utils.ts
-- [ ] T026 Update PreviewCard to apply object-position CSS with crop data in components/cards/PreviewCard.tsx
-- [ ] T027 Update PreviewCard to apply zoom transform with crop data in components/cards/PreviewCard.tsx
-- [ ] T028 Integrate ImageCropper into EditorPanel with dialog/modal in components/cards/EditorPanel.tsx
-- [ ] T029 Save ImageCropData to store on crop apply in components/cards/EditorPanel.tsx
+- [x] T026 Update PreviewCard to apply object-position CSS with crop data in components/cards/PreviewCard.tsx
+- [x] T027 Update PreviewCard to apply zoom transform with crop data in components/cards/PreviewCard.tsx
+- [x] T028 Integrate ImageCropper into EditorPanel with dialog/modal in components/cards/EditorPanel.tsx
+- [x] T029 Save ImageCropData to store on crop apply in components/cards/EditorPanel.tsx
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -111,8 +111,8 @@
 - [ ] T035 Create TemplateRenderer switch component routing to correct template based on layout in components/design/TemplateRenderer.tsx
 - [ ] T036 Create LayoutPicker component with template thumbnails in components/design/LayoutPicker.tsx
 - [ ] T037 Integrate LayoutPicker into DesignPanel in components/design/DesignPanel.tsx
-- [ ] T038 Update PreviewCard to use TemplateRenderer for layout switching in components/cards/PreviewCard.tsx
-- [ ] T039 Verify template switching preserves all custom settings (colors, fonts, filters, crop) in components/design/TemplateRenderer.tsx
+- [x] T038 Update PreviewCard to use TemplateRenderer for layout switching in components/cards/PreviewCard.tsx
+- [x] T039 Verify template switching preserves all custom settings (colors, fonts, filters, crop) in components/design/TemplateRenderer.tsx
 
 **Checkpoint**: All user stories 1-3 should now be independently functional
 
@@ -129,11 +129,11 @@
 - [ ] T040 [P] Verify FILTER_PRESETS registry has all 7 filter definitions with correct CSS strings in lib/stores/design/filter-presets.ts
 - [ ] T041 Create FilterPicker component with filter option buttons in components/design/FilterPicker.tsx
 - [ ] T042 Create filter preview thumbnails for each preset in components/design/FilterPicker.tsx
-- [ ] T043 Integrate FilterPicker into DesignPanel in components/design/DesignPanel.tsx
-- [ ] T044 Update MagazineTemplate to apply filter CSS to image in components/templates/MagazineTemplate.tsx
-- [ ] T045 [P] Update FlashcardTemplate to apply filter CSS to image in components/templates/FlashcardTemplate.tsx
-- [ ] T046 [P] Update InstagramStoryTemplate to apply filter CSS to background image in components/templates/InstagramStoryTemplate.tsx
-- [ ] T047 Store selected filter preset with card data in lib/stores/design/store.ts
+- [x] T043 Integrate FilterPicker into DesignPanel in components/design/DesignPanel.tsx
+- [x] T044 Update MagazineTemplate to apply filter CSS to image in components/templates/MagazineTemplate.tsx
+- [x] T045 [P] Update FlashcardTemplate to apply filter CSS to image in components/templates/FlashcardTemplate.tsx
+- [x] T046 [P] Update InstagramStoryTemplate to apply filter CSS to background image in components/templates/InstagramStoryTemplate.tsx
+- [x] T047 Store selected filter preset with card data in lib/stores/design/store.ts
 
 **Checkpoint**: All user stories should now be independently functional
 

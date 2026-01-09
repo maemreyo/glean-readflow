@@ -253,9 +253,23 @@ export function EditorPanel({
                   onChange={(e) => updateField("heroImage", e.target.value)}
                   placeholder="https://example.com/image.jpg"
                 />
-                <p className="text-xs text-muted-foreground">
-                  Enter a URL for the hero image (recommended: 16:9 aspect ratio)
-                </p>
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-muted-foreground">
+                    Enter a URL for the hero image (recommended: 16:9 aspect ratio)
+                  </p>
+                  {data.heroImage && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleOpenCropper}
+                      className="gap-2"
+                    >
+                      <Crop className="w-4 h-4" />
+                      Adjust Image
+                    </Button>
+                  )}
+                </div>
               </div>
 
               {/* Main Content (English) */}
@@ -461,6 +475,27 @@ export function EditorPanel({
           </div>
         )}
       </Tabs>
+
+      {/* Image Cropper Dialog */}
+      <Dialog open={isCropperOpen} onOpenChange={setIsCropperOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Adjust Image Focal Point</DialogTitle>
+            <DialogDescription>
+              Crop and zoom your image to highlight the most important area
+            </DialogDescription>
+          </DialogHeader>
+          {data.heroImage && cardId && (
+            <ImageCropper
+              imageUrl={data.heroImage}
+              aspectRatio={16 / 9}
+              onSave={handleSaveCrop}
+              onCancel={() => setIsCropperOpen(false)}
+              initialCropData={currentCropData}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </aside>
   );
 }

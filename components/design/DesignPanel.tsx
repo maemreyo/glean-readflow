@@ -155,6 +155,14 @@ export function DesignPanel({ cardId }: DesignPanelProps) {
           />
         </div>
       </div>
+      
+      {/* Filters Section */}
+      <div className="space-y-4">
+        <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
+          Photo Filters
+        </h3>
+        <FilterPicker cardId={cardId} />
+      </div>
     </div>
   );
 }

@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Additional essential ignores:
+    "node_modules/**",
+    "coverage/**",
+    "dist/**",
+    "*.log",
+    ".env*",
+    ".nyc_output/**",
+    "*.tsbuildinfo",
   ]),
 ]);
 
